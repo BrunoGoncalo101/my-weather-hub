@@ -1,0 +1,48 @@
+<!-- <div class="card">
+    <pre>{{weather()|json}}</pre>
+</div> -->
+
+<!-- <div class="btn-group">
+    <button class="btn btn-outline-info" (click)="selectCity('Lisboa')"> Lisboa </button>
+    <button class="btn btn-outline-info" (click)="selectCity('Porto')"> Porto </button>
+    <button class="btn btn-outline-info" (click)="selectCity('Braga')"> Braga </button>
+</div> -->
+
+@if (weather(); as data) {
+  <div class="weather-card">
+    <h2 class="city-title">{{ city }}</h2>
+
+    <div class="weather-header">
+      <img [src]="imagePath + data.weather[0].icon + '@2x.png'" alt="Weather icon">
+      <h1 class="temp-main">{{ data.main.temp | number:'1.0-0' }}°C</h1>
+    </div>
+
+    <div class="weather-grid">
+      <div class="data-group">
+        <label class="info-label">Temperatura Mínima</label>
+        <div class="info-box">{{ data.main.temp_min }}°C</div>
+        <label class="info-label">Temperatura Máxima</label>
+        <div class="info-box">{{ data.main.temp_max }}°C</div>
+      </div>
+
+      <div class="data-group">
+        <label class="info-label">Estado Geral</label>
+        <div class="info-box text-capitalize">{{ data.weather[0].main }}</div>
+
+        <label class="info-label">Descrição Detalhada</label>
+        <div class="info-box text-capitalize">{{ data.weather[0].description }}</div>
+      </div>
+    </div>
+
+    <div class="weather-footer">
+      <div class="footer-item">
+        <span class="dot humidity"></span>
+        <span>Humidade: {{ data.main.humidity }}%</span>
+      </div>
+      <div class="footer-item">
+        <span class="dot wind"></span>
+        <span>Vento: {{ data.wind.speed }} m/s</span>
+      </div>
+    </div>
+  </div>
+}

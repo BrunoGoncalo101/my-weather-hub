@@ -1,0 +1,35 @@
+<!-- <div class="card">
+<pre>{{forecast|json}}</pre>
+<pre>{{ forecast() | json }}</pre>
+</div> -->
+
+<!-- <div class="nav-buttons">
+  <button class="btn-city" (click)="selectCity('Lisboa')">Lisboa</button>
+  <button class="btn-city" (click)="selectCity('Porto')">Porto</button>
+  <button class="btn-city" (click)="selectCity('Braga')">Braga</button>
+</div> -->
+
+@if (forecast(); as data) {
+  <h2 class="forecast-title">Previsão para os cinco dias: {{city}}</h2>
+
+  <div class="weather-grid forecast-layout">
+    @for (item of data.list; track item.dt) {
+      <div class="weather-card mini-card">
+        <p class="forecast-date">{{ item.dt_txt | date:'dd/MM HH:mm' }}</p>
+
+        <img [src]="imagePath + item.weather[0].icon + '@2x.png'" class="forecast-icon">
+
+        <h2 class="temp-display-small">{{ item.main.temp | number:'1.0-0' }}°C</h2>
+
+        <p class="info-label text-capitalize">{{ item.weather[0].description }}</p>
+
+        <div class="weather-footer-mini">
+          <span class="footer-item"><span class="dot humidity"></span>{{ item.main.humidity }}%</span>
+          <span class="footer-item"><span class="dot wind"></span>{{ item.wind.speed }}m/s</span>
+        </div>
+      </div>
+    }
+  </div>
+} @else {
+  <p class="loading-state">A carregar previsão...</p>
+}
